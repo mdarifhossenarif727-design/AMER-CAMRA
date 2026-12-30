@@ -12,7 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleDebug
+      - run: |
+          gradle assembleDebug > log.txt 2>&1 || { grep -E -A12 "went wrong|error:" log.txt || tail -n 40 log.txt; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: AmarCamera-apk
