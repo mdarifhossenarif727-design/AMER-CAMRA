@@ -1,4 +1,11 @@
-plugins { id 'com.android.application' version '8.7.3' }
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.7.3' }
+}
+
+apply plugin: 'com.android.application'
+
+repositories { google(); mavenCentral() }
 
 android {
     namespace 'com.amar.camera'
