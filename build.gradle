@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'com.amar.camera'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.amar.camera'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+        }
+    }
+}
